@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Early Engage - Marketing Blueprint | Nifty Fifty Solutions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #28C9D4;
+  --secondary: #E8673C;
+  --ink: #0D2B3E;
+  --white: #FFFFFF;
+  --light: #F5F7FA;
+  --text: #2D3748;
+  --muted: #718096;
+  --sidebar-width: 260px;
+  --radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; min-width: 1024px; }
+body { font-family: 'DM Sans', sans-serif; background: var(--light); color: var(--text); line-height: 1.6; min-width: 1024px; }
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed; top: 0; left: 0; width: var(--sidebar-width);
+  height: 100vh; background: var(--ink); display: flex; flex-direction: column;
+  z-index: 100; overflow-y: auto;
+}
+.sidebar-logo { padding: 28px 24px 20px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.sidebar-logo img { width: 140px; opacity: 0.9; display: block; }
+.sidebar-nav { padding: 20px 0; flex: 1; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 12px; padding: 11px 24px;
+  color: rgba(255,255,255,0.6); text-decoration: none; font-size: 13.5px;
+  font-weight: 500; transition: all 0.2s; border-left: 3px solid transparent;
+}
+.sidebar-nav a:hover { color: #fff; background: rgba(255,255,255,0.06); }
+.sidebar-nav a.active { color: var(--primary); border-left-color: var(--primary); background: rgba(40,201,212,0.08); }
+.sidebar-nav a .nav-num {
+  width: 24px; height: 24px; border-radius: 50%; background: rgba(255,255,255,0.08);
+  display: flex; align-items: center; justify-content: center; font-size: 11px;
+  font-weight: 700; flex-shrink: 0; color: rgba(255,255,255,0.5);
+}
+.sidebar-nav a.active .nav-num { background: var(--primary); color: var(--ink); }
+.sidebar-footer { padding: 16px 24px; border-top: 1px solid rgba(255,255,255,0.08); }
+.sidebar-footer p { font-size: 11px; color: rgba(255,255,255,0.3); }
+
+/* HAMBURGER */
+.hamburger {
+  display: none; position: fixed; top: 16px; left: 16px; z-index: 200;
+  background: var(--ink); border: none; cursor: pointer; padding: 10px;
+  border-radius: 8px; flex-direction: column; gap: 5px;
+}
+.hamburger span { display: block; width: 22px; height: 2px; background: #fff; border-radius: 2px; }
+.sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 99; }
+
+/* MAIN CONTENT */
+.main-content { margin-left: var(--sidebar-width); min-height: 100vh; width: calc(100% - var(--sidebar-width)); }
+
+/* COVER */
+.cover {
+  min-height: 100vh; background: var(--ink); display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center; padding: 60px 40px;
+  position: relative; overflow: hidden;
+}
+.cover::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(40,201,212,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 20%, rgba(232,103,60,0.08) 0%, transparent 50%);
+}
+.cover-inner { position: relative; z-index: 1; max-width: 700px; }
+.cover-logo { width: 220px; opacity: 0.95; margin-bottom: 40px; display: block; margin-left: auto; margin-right: auto; }
+.cover h1 { font-family: 'DM Serif Display', serif; font-size: clamp(48px, 6vw, 72px); color: #fff; line-height: 1.1; margin-bottom: 12px; }
+.cover h2 { font-family: 'DM Serif Display', serif; font-size: clamp(22px, 3vw, 32px); color: var(--primary); font-weight: 400; margin-bottom: 16px; }
+.cover-subtitle { font-size: 15px; color: rgba(255,255,255,0.55); margin-bottom: 40px; letter-spacing: 0.02em; }
+.cover-pills { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+.cover-pill {
+  background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+  color: #fff; padding: 8px 20px; border-radius: 100px; font-size: 13px; font-weight: 500;
+}
+.cover-pill span { color: var(--primary); font-weight: 700; margin-right: 4px; }
+.cover-prepared { font-size: 13px; color: rgba(255,255,255,0.35); }
+.cover-prepared strong { color: rgba(255,255,255,0.6); }
+
+/* SECTION BAND */
+.section-band {
+  background: var(--ink); color: rgba(255,255,255,0.5); padding: 14px 48px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+}
+.section-band.light { background: #1a3a50; }
+
+/* SECTION */
+.section { padding: 56px 48px; background: #fff; }
+.section.light { background: var(--light); }
+.section-title {
+  font-family: 'DM Serif Display', serif; font-size: 32px; color: var(--ink);
+  margin-bottom: 8px; line-height: 1.2;
+}
+.section-subtitle { font-size: 16px; color: var(--muted); margin-bottom: 36px; }
+
+/* VILLAIN CARD */
+.villain-card {
+  background: #0a2233; border-left: 4px solid var(--secondary); border-radius: var(--radius);
+  padding: 28px 32px; margin-bottom: 32px;
+}
+.villain-card h3 { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--secondary); margin-bottom: 12px; }
+.villain-card p { color: rgba(255,255,255,0.75); font-size: 15px; line-height: 1.7; }
+
+/* BRANDSCRIPT GRID */
+.brandscript-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.brandscript-card {
+  background: var(--light); border-radius: var(--radius); padding: 28px;
+  border-top: 4px solid var(--primary); position: relative;
+}
+.brandscript-card.coral { border-top-color: var(--secondary); }
+.brandscript-card.navy { border-top-color: var(--ink); grid-column: 1 / -1; }
+.brandscript-card.teal { border-top-color: var(--primary); }
+.bs-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+  margin-bottom: 14px;
+}
+.bs-tag.coral { background: rgba(232,103,60,0.12); color: var(--secondary); }
+.bs-tag.teal { background: rgba(40,201,212,0.12); color: #1aafb9; }
+.bs-tag.navy { background: rgba(13,43,62,0.1); color: var(--ink); }
+.brandscript-card h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 20px; }
+.bs-row { margin-bottom: 14px; }
+.bs-row label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 4px; }
+.bs-row p { font-size: 14px; color: var(--text); line-height: 1.55; }
+.bs-cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.bs-btn {
+  padding: 8px 16px; border-radius: 8px; font-size: 13px; font-weight: 600;
+  text-decoration: none; display: inline-block; border: none; cursor: default;
+}
+.bs-btn.primary { background: var(--primary); color: var(--ink); }
+.bs-btn.coral-btn { background: var(--secondary); color: #fff; }
+.bs-btn.navy-btn { background: var(--ink); color: #fff; }
+.bs-btn.outline { background: transparent; border: 1.5px solid currentColor; color: var(--muted); }
+.transformation-row { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(0,0,0,0.08); }
+.transformation-row label { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); display: block; margin-bottom: 8px; }
+.transform-flow { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.transform-from, .transform-to { font-size: 13px; font-weight: 500; }
+.transform-from { color: var(--muted); }
+.transform-to { color: var(--ink); font-weight: 600; }
+.transform-arrow { color: var(--primary); font-size: 18px; }
+
+/* ONE-LINERS */
+.oneliner-list { display: flex; flex-direction: column; gap: 24px; }
+.oneliner-block {
+  background: var(--light); border-radius: var(--radius); padding: 32px 40px;
+  position: relative; text-align: center;
+}
+.oneliner-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--primary); margin-bottom: 16px; }
+.oneliner-text { font-family: 'DM Serif Display', serif; font-size: 20px; color: var(--ink); line-height: 1.55; }
+.copy-btn {
+  margin-top: 16px; background: transparent; border: 1.5px solid rgba(13,43,62,0.2);
+  color: var(--muted); padding: 7px 16px; border-radius: 8px; font-size: 12px;
+  font-weight: 600; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.copy-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.copy-btn.copied { background: var(--primary); color: var(--ink); border-color: var(--primary); }
+
+/* PEACE */
+.peace-audience { margin-bottom: 48px; }
+.peace-audience-title { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 2px solid var(--light); }
+.peace-flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.peace-item { background: var(--light); border-radius: var(--radius); padding: 20px 16px; text-align: center; }
+.peace-letter {
+  width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--ink);
+  font-family: 'DM Serif Display', serif; font-size: 22px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; margin: 0 auto 12px;
+}
+.peace-item-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.peace-item p { font-size: 13px; color: var(--text); line-height: 1.55; }
+.peace-item .copy-btn { font-size: 11px; padding: 5px 12px; margin-top: 12px; }
+
+/* WEBSITE STRATEGY */
+.step-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 40px; }
+.step-card { background: var(--light); border-radius: var(--radius); padding: 28px; }
+.step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: var(--ink); font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.step-card h4 { font-family: 'DM Serif Display', serif; font-size: 18px; color: var(--ink); margin-bottom: 8px; }
+.step-card p { font-size: 14px; color: var(--muted); }
+
+/* TABLE */
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.data-table th { background: var(--ink); color: rgba(255,255,255,0.7); padding: 12px 16px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.data-table td { padding: 13px 16px; border-bottom: 1px solid rgba(0,0,0,0.06); color: var(--text); }
+.data-table tr:last-child td { border-bottom: none; }
+.data-table tr:nth-child(even) td { background: var(--light); }
+.data-table .before { color: #c0392b; font-size: 13px; }
+.data-table .after { color: #27ae60; font-size: 13px; }
+.table-wrapper { border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(0,0,0,0.08); }
+
+/* HOMEPAGE COPY */
+.hero-headline-card {
+  background: var(--ink); border-radius: var(--radius); padding: 40px 48px; margin-bottom: 36px;
+  border-left: 6px solid var(--primary);
+}
+.hero-headline-card p { font-family: 'DM Serif Display', serif; font-size: 28px; color: var(--primary); line-height: 1.4; }
+
+/* LANDING PAGES */
+.lp-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.lp-card { background: #fff; border-radius: var(--radius); border: 1px solid rgba(0,0,0,0.08); overflow: hidden; }
+.lp-card.featured { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); }
+.lp-card-top { height: 6px; }
+.lp-card-top.coral { background: var(--secondary); }
+.lp-card-top.teal { background: var(--primary); }
+.lp-card-top.navy { background: var(--ink); }
+.lp-card-body { padding: 28px; }
+.lp-featured-badge { display: inline-block; background: var(--primary); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
+.lp-url { font-size: 12px; color: var(--muted); font-family: monospace; margin-bottom: 10px; background: var(--light); padding: 4px 8px; border-radius: 4px; display: inline-block; }
+.lp-card h3 { font-family: 'DM Serif Display', serif; font-size: 19px; color: var(--ink); margin-bottom: 6px; }
+.lp-tier { font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+.lp-card.featured .lp-tier { color: var(--primary); }
+.lp-tagline { font-size: 14px; color: var(--text); font-style: italic; line-height: 1.5; margin-bottom: 16px; border-left: 3px solid rgba(0,0,0,0.1); padding-left: 12px; }
+.lp-structure { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+.lp-cta { display: block; width: 100%; text-align: center; padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: default; }
+.lp-cta.coral-cta { background: var(--secondary); color: #fff; }
+.lp-cta.teal-cta { background: var(--primary); color: var(--ink); }
+.lp-cta.navy-cta { background: var(--ink); color: #fff; }
+
+/* MARKETING PLAN */
+.phase-timeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin-bottom: 40px; position: relative; }
+.phase-timeline::before { content: ''; position: absolute; top: 44px; left: 12.5%; right: 12.5%; height: 2px; background: linear-gradient(to right, var(--primary), var(--secondary), var(--primary), var(--secondary)); z-index: 0; }
+.phase-card { background: var(--light); border-radius: var(--radius); padding: 24px 20px; margin: 0 8px; position: relative; z-index: 1; }
+.phase-card.coral-phase { border-top: 4px solid var(--secondary); }
+.phase-card.teal-phase { border-top: 4px solid var(--primary); }
+.phase-dot { width: 20px; height: 20px; border-radius: 50%; margin: 0 auto 16px; }
+.phase-card.teal-phase .phase-dot { background: var(--primary); }
+.phase-card.coral-phase .phase-dot { background: var(--secondary); }
+.phase-num { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.phase-card h4 { font-family: 'DM Serif Display', serif; font-size: 17px; color: var(--ink); margin-bottom: 4px; }
+.phase-period { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.phase-card ul { list-style: none; padding: 0; }
+.phase-card ul li { font-size: 13px; color: var(--text); padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,0.05); display: flex; gap: 8px; }
+.phase-card ul li::before { content: '•'; color: var(--primary); flex-shrink: 0; }
+.phase-card.coral-phase ul li::before { color: var(--secondary); }
+
+/* CONTENT MULTIPLICATION */
+.content-mult { background: var(--ink); border-radius: var(--radius); padding: 28px 32px; margin-bottom: 32px; }
+.content-mult h4 { font-family: 'DM Serif Display', serif; font-size: 18px; color: #fff; margin-bottom: 6px; }
+.content-mult .source { font-size: 16px; color: var(--primary); font-weight: 600; margin-bottom: 16px; }
+.content-outputs { display: flex; flex-wrap: wrap; gap: 10px; }
+.content-output { background: rgba(255,255,255,0.08); color: rgba(255,255,255,0.8); padding: 7px 14px; border-radius: 100px; font-size: 13px; }
+.content-result { margin-top: 16px; font-size: 14px; color: rgba(255,255,255,0.5); }
+.content-result strong { color: var(--primary); }
+
+/* ASSET INVENTORY */
+.asset-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 32px; }
+.asset-count { border-radius: var(--radius); padding: 24px; text-align: center; }
+.asset-count.must { background: rgba(232,103,60,0.08); border: 2px solid var(--secondary); }
+.asset-count.nice { background: rgba(40,201,212,0.08); border: 2px solid var(--primary); }
+.asset-count.post { background: rgba(13,43,62,0.06); border: 2px solid var(--ink); }
+.asset-count .num { font-family: 'DM Serif Display', serif; font-size: 48px; line-height: 1; margin-bottom: 4px; }
+.asset-count.must .num { color: var(--secondary); }
+.asset-count.nice .num { color: var(--primary); }
+.asset-count.post .num { color: var(--ink); }
+.asset-count p { font-size: 14px; font-weight: 600; color: var(--text); }
+.priority-badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; }
+.priority-badge.must { background: rgba(232,103,60,0.12); color: var(--secondary); }
+.priority-badge.nice { background: rgba(40,201,212,0.12); color: #1aafb9; }
+.priority-badge.post { background: rgba(13,43,62,0.08); color: var(--ink); }
+
+/* INVESTMENT TIERS */
+.pricing-note { display: flex; align-items: center; gap: 10px; margin-bottom: 28px; }
+.approval-badge { background: rgba(232,103,60,0.12); color: var(--secondary); border: 1px solid var(--secondary); padding: 6px 14px; border-radius: 100px; font-size: 12px; font-weight: 700; }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 24px; }
+.pricing-card { border-radius: var(--radius); border: 2px solid rgba(0,0,0,0.08); background: #fff; overflow: hidden; }
+.pricing-card.recommended { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), 0 8px 32px rgba(40,201,212,0.15); }
+.pricing-card-header { padding: 28px 28px 20px; background: var(--light); }
+.pricing-card.recommended .pricing-card-header { background: var(--ink); }
+.rec-badge { display: inline-block; background: var(--primary); color: var(--ink); font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 10px; border-radius: 100px; margin-bottom: 10px; }
+.pricing-card h3 { font-family: 'DM Serif Display', serif; font-size: 24px; color: var(--ink); margin-bottom: 4px; }
+.pricing-card.recommended h3 { color: #fff; }
+.pricing-price { font-size: 32px; font-weight: 700; color: var(--ink); }
+.pricing-card.recommended .pricing-price { color: var(--primary); }
+.pricing-price span { font-size: 14px; font-weight: 400; color: var(--muted); }
+.pricing-card.recommended .pricing-price span { color: rgba(255,255,255,0.5); }
+.pricing-annual { font-size: 13px; color: var(--muted); }
+.pricing-card.recommended .pricing-annual { color: rgba(255,255,255,0.4); }
+.pricing-card-body { padding: 24px 28px; }
+.pricing-item { display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,0.05); font-size: 14px; color: var(--text); }
+.pricing-item::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: 7px; }
+.pricing-terms { background: var(--light); border-radius: var(--radius); padding: 16px 20px; font-size: 13px; color: var(--muted); text-align: center; }
+
+/* FEEDBACK */
+.feedback-bar {
+  background: #f0f4f8; border-top: 1px solid rgba(0,0,0,0.06); padding: 12px 48px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+.feedback-bar.viewonly { display: none; }
+.fb-label { font-size: 12px; color: var(--muted); font-weight: 500; }
+.fb-btn {
+  padding: 7px 16px; border-radius: 8px; font-size: 12px; font-weight: 600;
+  border: 1.5px solid transparent; cursor: pointer; font-family: 'DM Sans', sans-serif; transition: all 0.2s;
+}
+.fb-btn.approve { background: rgba(40,201,212,0.1); border-color: var(--primary); color: #1aafb9; }
+.fb-btn.approve.active { background: var(--primary); color: var(--ink); }
+.fb-btn.changes { background: rgba(232,103,60,0.1); border-color: var(--secondary); color: var(--secondary); }
+.fb-btn.changes.active { background: var(--secondary); color: #fff; }
+.fb-status { margin-left: auto; font-size: 12px; }
+.fb-status span { display: none; font-weight: 600; padding: 4px 10px; border-radius: 100px; }
+.fb-status .approved-status { background: rgba(40,201,212,0.12); color: #1aafb9; }
+.fb-status .changes-status { background: rgba(232,103,60,0.12); color: var(--secondary); }
+.feedback-comment { background: #fff8f5; border-top: 1px solid rgba(232,103,60,0.15); padding: 12px 48px; display: none; }
+.feedback-comment.open { display: block; }
+.feedback-comment textarea {
+  width: 100%; max-width: 600px; min-height: 80px; border: 1.5px solid rgba(0,0,0,0.12);
+  border-radius: 8px; padding: 10px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px;
+  color: var(--text); resize: vertical; outline: none;
+}
+.feedback-comment textarea:focus { border-color: var(--secondary); }
+.fb-comment-actions { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.fb-save-btn {
+  background: var(--secondary); color: #fff; border: none; padding: 7px 16px;
+  border-radius: 8px; font-size: 12px; font-weight: 600; cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+}
+.fb-saved-msg { font-size: 12px; color: var(--secondary); font-weight: 600; }
+
+/* PROGRESS PILL */
+.feedback-progress {
+  position: fixed; bottom: 24px; left: calc(var(--sidebar-width) + 16px); z-index: 90;
+  background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 100px;
+  font-size: 12px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+.progress-bar-wrap { width: 80px; height: 4px; background: rgba(255,255,255,0.15); border-radius: 2px; }
+.progress-bar-fill { height: 4px; background: var(--primary); border-radius: 2px; transition: width 0.4s; }
+.feedback-progress.viewonly { display: none; }
+
+/* FEEDBACK SUMMARY */
+.feedback-summary { padding: 0 48px 48px; background: var(--light); }
+.feedback-summary h3 { font-family: 'DM Serif Display', serif; font-size: 22px; color: var(--ink); margin-bottom: 16px; padding-top: 40px; }
+.feedback-summary.viewonly { display: none; }
+
+/* REVIEWER MODAL */
+.reviewer-modal {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+}
+.reviewer-modal-card {
+  background: #fff; border-radius: 16px; padding: 40px; max-width: 440px; width: 100%;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+}
+.reviewer-modal-logo { width: 140px; margin-bottom: 24px; opacity: 0.85; }
+.reviewer-modal h2 { font-family: 'DM Serif Display', serif; font-size: 26px; color: var(--ink); margin-bottom: 8px; }
+.reviewer-modal p { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+.reviewer-modal label { font-size: 13px; font-weight: 600; color: var(--text); display: block; margin-bottom: 6px; }
+.reviewer-modal input {
+  width: 100%; border: 1.5px solid rgba(0,0,0,0.15); border-radius: 8px; padding: 10px 14px;
+  font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text); outline: none; margin-bottom: 16px;
+}
+.reviewer-modal input:focus { border-color: var(--primary); }
+.reviewer-modal-actions { display: flex; flex-direction: column; gap: 10px; }
+.rm-start { background: var(--primary); color: var(--ink); border: none; padding: 12px 24px; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; font-family: 'DM Sans', sans-serif; }
+.rm-view { background: transparent; border: none; color: var(--muted); font-size: 13px; cursor: pointer; font-family: 'DM Sans', sans-serif; text-decoration: underline; }
+
+/* TOAST */
+.feedback-toast {
+  position: fixed; bottom: 80px; right: 24px; background: var(--ink); color: #fff;
+  padding: 12px 20px; border-radius: 10px; font-size: 13px; font-weight: 600;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.2); z-index: 200; opacity: 0; pointer-events: none; transition: opacity 0.3s;
+}
+.feedback-toast.show { opacity: 1; }
+
+/* BACK TO TOP */
+.back-to-top {
+  position: fixed; bottom: 80px; right: 24px; background: var(--primary); color: var(--ink);
+  border: none; width: 44px; height: 44px; border-radius: 50%; font-size: 20px;
+  cursor: pointer; display: none; align-items: center; justify-content: center;
+  box-shadow: 0 4px 12px rgba(40,201,212,0.4); z-index: 150; transition: opacity 0.3s;
+}
+.back-to-top.visible { display: flex; }
+
+/* FOOTER */
+.blueprint-footer { margin: 0 24px 24px; }
+.footer-card { background: var(--ink); border-radius: 16px; padding: 40px; text-align: center; }
+.footer-logo { width: 160px; opacity: 0.85; margin-bottom: 20px; }
+.footer-divider { height: 1px; background: var(--primary); opacity: 0.3; margin: 0 auto 20px; max-width: 200px; }
+.footer-text { font-size: 13px; color: rgba(255,255,255,0.4); }
+
+/* REVEAL */
+.reveal { opacity: 1; transform: translateY(0); transition: opacity 0.5s ease, transform 0.5s ease; }
+.reveal.animate { opacity: 0; transform: translateY(20px); }
+.reveal.animate.visible { opacity: 1; transform: translateY(0); }
+
+/* METRICS TABLE */
+.metrics-row td:nth-child(2) { color: var(--ink); font-weight: 600; }
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .peace-flow { grid-template-columns: repeat(3, 1fr); }
+  .phase-timeline { grid-template-columns: repeat(2, 1fr); }
+  .phase-timeline::before { display: none; }
+  .brandscript-grid { grid-template-columns: 1fr; }
+  .brandscript-card.navy { grid-column: 1; }
+}
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.active { display: block; }
+  .hamburger { display: flex; }
+  .main-content { margin-left: 0; }
+  .section, .section-band, .feedback-bar, .feedback-comment { padding-left: 20px; padding-right: 20px; }
+  .step-cards, .lp-grid, .pricing-grid, .asset-summary { grid-template-columns: 1fr; }
+  .peace-flow { grid-template-columns: 1fr 1fr; }
+  .phase-timeline { grid-template-columns: 1fr; }
+  .feedback-progress { left: 16px; bottom: 16px; }
+}
+
+@media print {
+  .sidebar, .feedback-bar, .feedback-comment, .feedback-toast,
+  .feedback-progress, .feedback-summary, .reviewer-modal,
+  .hamburger, .back-to-top { display: none !important; }
+  .main-content { margin-left: 0 !important; }
+  .section { break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- REVIEWER MODAL -->
+<div class="reviewer-modal" id="reviewerModal">
+  <div class="reviewer-modal-card">
+    <img src="https://images.squarespace-cdn.com/content/v1/63f7987eaef2d80042dbc85e/1d89add7-f795-48f2-ad50-a2811ad920a5/EARLY+ENGAGE_MAIN+LOGO+-+WATERMARK+copy.png?format=1500w" alt="Early Engage" class="reviewer-modal-logo">
+    <h2>Welcome to the Blueprint</h2>
+    <p>This is your Early Engage marketing blueprint prepared by Nifty Fifty Solutions. Enter your name to leave feedback, or just view.</p>
+    <label for="reviewerName">Your name</label>
+    <input type="text" id="reviewerName" placeholder="e.g. Michele Haugh" autocomplete="name">
+    <div class="reviewer-modal-actions">
+      <button class="rm-start" onclick="startReview()">Start Reviewing</button>
+      <button class="rm-view" onclick="justViewing()">Just viewing - no feedback</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="feedback-toast" id="fbToast">Feedback saved</div>
+
+<!-- HAMBURGER -->
+<button class="hamburger" id="hamburger" onclick="toggleSidebar()" aria-label="Menu">
+  <span></span><span></span><span></span>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <img src="https://images.squarespace-cdn.com/content/v1/63f7987eaef2d80042dbc85e/1d89add7-f795-48f2-ad50-a2811ad920a5/EARLY+ENGAGE_MAIN+LOGO+-+WATERMARK+copy.png?format=1500w" alt="Early Engage">
+  </div>
+  <div class="sidebar-nav">
+    <a href="#brandscripts" data-section="brandscripts"><span class="nav-num">1</span>BrandScripts</a>
+    <a href="#oneliners" data-section="oneliners"><span class="nav-num">2</span>One-Liners</a>
+    <a href="#peace" data-section="peace"><span class="nav-num">3</span>PEACE Sound Bites</a>
+    <a href="#websitestrategy" data-section="websitestrategy"><span class="nav-num">4</span>Website Strategy</a>
+    <a href="#homepagecopy" data-section="homepagecopy"><span class="nav-num">5</span>Homepage Copy</a>
+    <a href="#landingpages" data-section="landingpages"><span class="nav-num">6</span>Landing Pages</a>
+    <a href="#marketingplan" data-section="marketingplan"><span class="nav-num">7</span>Marketing Plan</a>
+    <a href="#assetinventory" data-section="assetinventory"><span class="nav-num">8</span>Asset Inventory</a>
+    <a href="#investmenttiers" data-section="investmenttiers"><span class="nav-num">9</span>Investment Tiers</a>
+  </div>
+  <div class="sidebar-footer">
+    <p>Prepared by Nifty Fifty Solutions</p>
+    <p>April 2026</p>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- COVER -->
+  <section class="cover">
+    <div class="cover-inner">
+      <img src="https://images.squarespace-cdn.com/content/v1/63f7987eaef2d80042dbc85e/1d89add7-f795-48f2-ad50-a2811ad920a5/EARLY+ENGAGE_MAIN+LOGO+-+WATERMARK+copy.png?format=1500w" alt="Early Engage" class="cover-logo">
+      <h1>Early Engage</h1>
+      <h2>Marketing Blueprint</h2>
+      <p class="cover-subtitle">Brand Foundation, Website Strategy &amp; Growth Plan | April 2026</p>
+      <div class="cover-pills">
+        <div class="cover-pill"><span>3</span>Audiences</div>
+        <div class="cover-pill"><span>14</span>Deliverables</div>
+        <div class="cover-pill"><span>4</span>Phases</div>
+        <div class="cover-pill"><span>12</span>Months</div>
+      </div>
+      <p class="cover-prepared">Prepared by <strong>Nifty Fifty Solutions</strong> for Michele Haugh &amp; Janel Yessian</p>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 1: BRANDSCRIPTS -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="brandscripts">01 - BrandScripts</div>
+
+  <div class="feedback-bar" data-section="brandscripts">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('brandscripts')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('brandscripts')">Needs Changes</button>
+    <div class="fb-status" id="status-brandscripts">
+      <span class="approved-status" id="approved-brandscripts"></span>
+      <span class="changes-status" id="changes-brandscripts"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-brandscripts">
+    <textarea id="commentText-brandscripts" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('brandscripts')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-brandscripts" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">StoryBrand BrandScripts</h2>
+    <p class="section-subtitle">Three audience-specific frameworks built on a shared villain - reactive HR culture.</p>
+
+    <div class="villain-card reveal">
+      <h3>The Shared Villain: Reactive HR Culture</h3>
+      <p>The villain isn't the client - it's the pervasive assumption that employee engagement is something you do after everything else is handled. It's the "we'll deal with it when it becomes a problem" mindset that leaves team members feeling unseen, undervalued, and easy to poach. It's the gap between a company's stated values and the lived experience of the people inside it. The villain is good intentions without consistency.</p>
+    </div>
+
+    <div class="brandscript-grid">
+
+      <!-- CARD 1: OVERWHELMED OWNER -->
+      <div class="brandscript-card coral reveal">
+        <span class="bs-tag coral">Engaged Tier</span>
+        <h3>The Overwhelmed Owner</h3>
+        <div class="bs-row"><label>Character</label><p>Small business CEO/founder, 5-49 team members. HR is always the last thing that gets done.</p></div>
+        <div class="bs-row"><label>External Problem</label><p>No consistent engagement program - milestones pass unacknowledged. The best people notice.</p></div>
+        <div class="bs-row"><label>Internal Problem</label><p>Guilt about the gap between who they want to be as an employer and what they're actually doing.</p></div>
+        <div class="bs-row"><label>Philosophical</label><p>Every team member deserves to feel valued - not just those at companies with big HR budgets.</p></div>
+        <div class="bs-row"><label>Empathy</label><p>"We know you didn't start a business to become an HR department."</p></div>
+        <div class="bs-row"><label>Authority</label><p>40+ years HR experience, Dallas HR awards, Sparck certified, 7 facilitators across 35+ topics.</p></div>
+        <div class="bs-row"><label>Plan</label><p>Book a call - Pick your program - Let us run it</p></div>
+        <div class="bs-row"><label>Success</label><p>Team stays longer, culture becomes an asset, owner stops losing sleep over people problems.</p></div>
+        <div class="bs-row"><label>Failure</label><p>Best people leave - costs 1.5-2x their salary to replace each one.</p></div>
+        <div class="bs-cta-row">
+          <span class="bs-btn coral-btn">Book a Call</span>
+          <span class="bs-btn outline">Start Free 1-Month Trial</span>
+        </div>
+        <div class="transformation-row">
+          <label>Transformation</label>
+          <div class="transform-flow">
+            <span class="transform-from">Well-meaning employer</span>
+            <span class="transform-arrow">&#8594;</span>
+            <span class="transform-to">People-first leader</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 2: STRETCHED HR PRO -->
+      <div class="brandscript-card teal reveal">
+        <span class="bs-tag teal">Engaged Plus - PRIMARY</span>
+        <h3>The Stretched HR Pro</h3>
+        <div class="bs-row"><label>Character</label><p>Solo HR manager, 50-249 team members, buried in admin. Went into HR to make a difference.</p></div>
+        <div class="bs-row"><label>External Problem</label><p>Proactive engagement keeps getting pushed - no calendar, no survey rhythm, no consistent program.</p></div>
+        <div class="bs-row"><label>Internal Problem</label><p>Deflated - feels like a cost center, not the strategic partner they set out to be.</p></div>
+        <div class="bs-row"><label>Philosophical</label><p>One HR pro shouldn't have to build culture alone on top of everything else they're carrying.</p></div>
+        <div class="bs-row"><label>Empathy</label><p>"You didn't get into HR to spend your days processing paperwork."</p></div>
+        <div class="bs-row"><label>Authority</label><p>Same as above + dedicated concierge Samantha, Dallas HR board with 1,700+ members.</p></div>
+        <div class="bs-row"><label>Plan</label><p>Tell us about your team - Build your program - Let Early Engage run the programming</p></div>
+        <div class="bs-row"><label>Success</label><p>Full year locked in, workshops team looks forward to, survey data to take to leadership.</p></div>
+        <div class="bs-row"><label>Failure</label><p>Exit interviews cite "no growth opportunities" - culture problems compound year over year.</p></div>
+        <div class="bs-cta-row">
+          <span class="bs-btn primary">Book a Discovery Call</span>
+          <span class="bs-btn outline">See What Engaged Plus Includes</span>
+        </div>
+        <div class="transformation-row">
+          <label>Transformation</label>
+          <div class="transform-flow">
+            <span class="transform-from">Stretched and reactive</span>
+            <span class="transform-arrow">&#8594;</span>
+            <span class="transform-to">Strategic HR leader with proven program and data</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CARD 3: EVOLVING HR LEADER -->
+      <div class="brandscript-card navy reveal">
+        <span class="bs-tag navy">Engaged Premium</span>
+        <h3>The Evolving HR Leader</h3>
+        <div class="bs-row"><label>Character</label><p>HR director, 100-500 team members, scattered engagement efforts. Ready to invest seriously in culture.</p></div>
+        <div class="bs-row"><label>External Problem</label><p>No unified program, leadership development informal, survey changes every year - no trend data.</p></div>
+        <div class="bs-row"><label>Internal Problem</label><p>Quiet imposter syndrome - peer companies seem more advanced and better resourced.</p></div>
+        <div class="bs-row"><label>Philosophical</label><p>Culture transforms when companies invest in leaders at every level - not just those with titles.</p></div>
+        <div class="bs-row"><label>Empathy</label><p>"You've built something real - and you're right that it can be greater."</p></div>
+        <div class="bs-row"><label>Authority</label><p>Track record through PE acquisition, East Texas A&amp;M exec in residence, validated survey infrastructure.</p></div>
+        <div class="bs-row"><label>Plan</label><p>Discovery conversation - Build premium program - Watch culture become competitive advantage</p></div>
+        <div class="bs-row"><label>Success</label><p>Leadership cohorts, validated year-over-year data, culture becomes the primary recruiting advantage.</p></div>
+        <div class="bs-row"><label>Failure</label><p>Top performers leave - company grows in headcount but not in culture. Problems compound.</p></div>
+        <div class="bs-cta-row">
+          <span class="bs-btn navy-btn">Book a Discovery Conversation</span>
+          <span class="bs-btn outline">Learn About Engaged Premium</span>
+        </div>
+        <div class="transformation-row">
+          <label>Transformation</label>
+          <div class="transform-flow">
+            <span class="transform-from">Doing engagement</span>
+            <span class="transform-arrow">&#8594;</span>
+            <span class="transform-to">Building a culture that grows leaders and retains talent</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 2: ONE-LINERS -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="oneliners">02 - One-Liners</div>
+
+  <div class="feedback-bar" data-section="oneliners">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('oneliners')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('oneliners')">Needs Changes</button>
+    <div class="fb-status" id="status-oneliners">
+      <span class="approved-status" id="approved-oneliners"></span>
+      <span class="changes-status" id="changes-oneliners"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-oneliners">
+    <textarea id="commentText-oneliners" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('oneliners')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-oneliners" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section light">
+    <h2 class="section-title">One-Liners</h2>
+    <p class="section-subtitle">Problem - Solution - Outcome. Each version tailored to a specific audience. Use the copy button to grab any line.</p>
+    <div class="oneliner-list">
+
+      <div class="oneliner-block reveal">
+        <div class="oneliner-label">Primary - All Audiences</div>
+        <p class="oneliner-text" id="ol-primary">Most companies want to take care of their people - but building a consistent employee engagement program takes time, budget, and expertise that most HR teams don't have. Early Engage is a subscription-based engagement partner that delivers done-for-you programming, expert-led workshops, and a dedicated concierge - so your team members feel invested in every single month, without adding a single item to your to-do list.</p>
+        <button class="copy-btn" onclick="copyText('ol-primary', this)">Copy to Clipboard</button>
+      </div>
+
+      <div class="oneliner-block reveal">
+        <div class="oneliner-label">The Overwhelmed Owner</div>
+        <p class="oneliner-text" id="ol-owner">Most small business owners want to be a great place to work - but between running the business and everything else on their plate, employee engagement is always the last thing that gets done. Early Engage is a done-for-you subscription that handles your engagement calendar, monthly development webinars, and weekly team touchpoints - so your team members feel valued and stay longer, starting at $249 a month.</p>
+        <button class="copy-btn" onclick="copyText('ol-owner', this)">Copy to Clipboard</button>
+      </div>
+
+      <div class="oneliner-block reveal">
+        <div class="oneliner-label">The Stretched HR Pro</div>
+        <p class="oneliner-text" id="ol-hrpro">Most HR professionals at growing companies are so buried in day-to-day admin that the proactive engagement programs their team members deserve keep getting pushed to next quarter. Early Engage is a strategic engagement partner that delivers a custom annual calendar, expert-led workshops, and a validated employee survey - so HR can move the needle on culture without adding to an already overflowing plate.</p>
+        <button class="copy-btn" onclick="copyText('ol-hrpro', this)">Copy to Clipboard</button>
+      </div>
+
+      <div class="oneliner-block reveal">
+        <div class="oneliner-label">The Evolving HR Leader</div>
+        <p class="oneliner-text" id="ol-leader">Most HR leaders at established companies have scattered engagement efforts and good intentions - but no unified program strong enough to become a real competitive advantage. Early Engage's premium partnership combines leadership cohorts, validated annual surveys, and individualized culture programming - so HR directors can build the kind of organization where great people join, grow, and never want to leave.</p>
+        <button class="copy-btn" onclick="copyText('ol-leader', this)">Copy to Clipboard</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 3: PEACE SOUND BITES -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="peace">03 - PEACE Sound Bites</div>
+
+  <div class="feedback-bar" data-section="peace">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('peace')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('peace')">Needs Changes</button>
+    <div class="fb-status" id="status-peace">
+      <span class="approved-status" id="approved-peace"></span>
+      <span class="changes-status" id="changes-peace"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-peace">
+    <textarea id="commentText-peace" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('peace')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-peace" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">PEACE Framework Sound Bites</h2>
+    <p class="section-subtitle">Problem - Empathy - Answer - Change - End Result. Conversational, quotable messaging for every audience and channel.</p>
+
+    <!-- AUDIENCE 1 -->
+    <div class="peace-audience">
+      <h3 class="peace-audience-title">Audience 1 - The Overwhelmed Owner</h3>
+      <div class="peace-flow">
+        <div class="peace-item reveal">
+          <div class="peace-letter">P</div>
+          <div class="peace-item-title">Problem</div>
+          <p id="peace-a1-p">Most small business owners genuinely want to take care of their team. But when you're running operations, managing clients, and putting out daily fires, employee engagement is always the thing that gets pushed to next week. And next week never comes.</p>
+          <button class="copy-btn" onclick="copyText('peace-a1-p', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">Empathy</div>
+          <p id="peace-a1-e">You shouldn't have to choose between running your business and taking care of the people who make it run. You didn't start a company to become an HR department - and you shouldn't have to become one to build a culture your team members are proud to be part of.</p>
+          <button class="copy-btn" onclick="copyText('peace-a1-e', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">A</div>
+          <div class="peace-item-title">Answer</div>
+          <p id="peace-a1-a">Early Engage is a done-for-you engagement subscription that handles all of it - monthly development webinars, weekly newsletters, daily team touchpoints, cultural milestone recognition, and a custom engagement calendar - delivered by a dedicated concierge who knows your company. Starting at $249 a month.</p>
+          <button class="copy-btn" onclick="copyText('peace-a1-a', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">C</div>
+          <div class="peace-item-title">Change</div>
+          <p id="peace-a1-c">Be the employer people talk about. Be the company where good people don't just show up - they stay, grow, and bring their best every day. That starts with one consistent monthly program.</p>
+          <button class="copy-btn" onclick="copyText('peace-a1-c', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">End Result</div>
+          <p id="peace-a1-e2">Your team members feel celebrated on birthdays and work anniversaries without you lifting a finger. New hires hear about your culture before they even apply. And you're spending your energy building the business - not wondering why good people keep leaving.</p>
+          <button class="copy-btn" onclick="copyText('peace-a1-e2', this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE 2 -->
+    <div class="peace-audience">
+      <h3 class="peace-audience-title">Audience 2 - The Stretched HR Pro</h3>
+      <div class="peace-flow">
+        <div class="peace-item reveal">
+          <div class="peace-letter">P</div>
+          <div class="peace-item-title">Problem</div>
+          <p id="peace-a2-p">HR professionals at growing companies are some of the hardest-working people in any organization. They're handling benefits, payroll, recruiting, compliance, and a dozen other things - all while knowing that the proactive engagement programs their team members deserve are getting pushed to next quarter. Again.</p>
+          <button class="copy-btn" onclick="copyText('peace-a2-p', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">Empathy</div>
+          <p id="peace-a2-e">You got into HR because you care about people and organizations. You know what great culture looks like. You shouldn't have to spend your best hours on admin while the engagement program you've been trying to build keeps getting delayed. That's not a you problem - that's a support problem.</p>
+          <button class="copy-btn" onclick="copyText('peace-a2-e', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">A</div>
+          <div class="peace-item-title">Answer</div>
+          <p id="peace-a2-a">Early Engage is your engagement partner. We build your custom annual calendar, coordinate expert-led workshops from 35 topics, run the Sparck "Be Heard" survey your leadership team has been asking for, and keep your team connected every single week - all managed by a real human concierge who knows your people. You bring the strategy. We bring the execution.</p>
+          <button class="copy-btn" onclick="copyText('peace-a2-a', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">C</div>
+          <div class="peace-item-title">Change</div>
+          <p id="peace-a2-c">Stop reacting. Start building. Your team members deserve a proactive, consistent engagement program - and you deserve a partner who makes it happen without adding to your plate.</p>
+          <button class="copy-btn" onclick="copyText('peace-a2-c', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">End Result</div>
+          <p id="peace-a2-e2">A full year of programming locked in and running before Q1 is over. Team members who look forward to workshops instead of dreading mandatory training. Year-over-year survey data you can take to leadership and say: look what we built. That's what an Early Engage partnership delivers.</p>
+          <button class="copy-btn" onclick="copyText('peace-a2-e2', this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUDIENCE 3 -->
+    <div class="peace-audience">
+      <h3 class="peace-audience-title">Audience 3 - The Evolving HR Leader</h3>
+      <div class="peace-flow">
+        <div class="peace-item reveal">
+          <div class="peace-letter">P</div>
+          <div class="peace-item-title">Problem</div>
+          <p id="peace-a3-p">HR leaders at established companies are often doing more than most people realize - surveys, training programs, recognition initiatives, cultural events. But scattered efforts don't compound. And without a unified, strategic program, even great individual initiatives don't build the kind of culture that becomes a competitive advantage.</p>
+          <button class="copy-btn" onclick="copyText('peace-a3-p', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">Empathy</div>
+          <p id="peace-a3-e">You've put in the work to get here. You've seen what good looks like - and you know your organization is ready for great. You shouldn't have to keep rebuilding engagement programs from scratch each year, hoping they stick, without the expertise or the structure to make them transformational. You need a partner who's done this before.</p>
+          <button class="copy-btn" onclick="copyText('peace-a3-e', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">A</div>
+          <div class="peace-item-title">Answer</div>
+          <p id="peace-a3-a">Early Engage Premium is a strategic culture partnership that combines leadership cohorts, individualized programming, validated annual surveys with focus group facilitation, and retreat planning - all designed around your team members and your organization's specific goals. This isn't a platform or a tool. It's a relationship.</p>
+          <button class="copy-btn" onclick="copyText('peace-a3-a', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">C</div>
+          <div class="peace-item-title">Change</div>
+          <p id="peace-a3-c">Elevate your leaders at every level. Retain your best people. Build the kind of culture that makes candidates say they applied because of your reputation.</p>
+          <button class="copy-btn" onclick="copyText('peace-a3-c', this)">Copy</button>
+        </div>
+        <div class="peace-item reveal">
+          <div class="peace-letter">E</div>
+          <div class="peace-item-title">End Result</div>
+          <p id="peace-a3-e2">Year-over-year survey data showing real culture improvement. A leadership pipeline that builds itself. New hires who say your culture is why they chose you. And an HR function that's no longer fighting fires - it's building the organization's greatest competitive advantage.</p>
+          <button class="copy-btn" onclick="copyText('peace-a3-e2', this)">Copy</button>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 4: WEBSITE STRATEGY -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="websitestrategy">04 - Website Strategy</div>
+
+  <div class="feedback-bar" data-section="websitestrategy">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('websitestrategy')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('websitestrategy')">Needs Changes</button>
+    <div class="fb-status" id="status-websitestrategy">
+      <span class="approved-status" id="approved-websitestrategy"></span>
+      <span class="changes-status" id="changes-websitestrategy"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-websitestrategy">
+    <textarea id="commentText-websitestrategy" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('websitestrategy')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-websitestrategy" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section light">
+    <h2 class="section-title">Website Strategy</h2>
+    <p class="section-subtitle">Three sequential moves that transform the website from a brochure into a conversion engine.</p>
+
+    <div class="step-cards">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h4>Clarify the Message</h4>
+        <p>Unified StoryBrand messaging applied across all pages and channels - one voice, three audiences, zero confusion.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h4>Build the Funnel</h4>
+        <p>Homepage, 3 audience landing pages, and a self-serve trial flow that converts without requiring Michele or Janel on every call.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h4>Run the Engine</h4>
+        <p>Email sequences, content cadence, and paid amplification that keeps the funnel full and working around the clock.</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper reveal">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Element</th>
+            <th>Before</th>
+            <th>After</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Homepage</strong></td>
+            <td class="before">High cognitive load, hard to know who it's for</td>
+            <td class="after">Clear hero, audience routing, immediate value prop</td>
+          </tr>
+          <tr>
+            <td><strong>Navigation</strong></td>
+            <td class="before">Cluttered tabs, no clear conversion path</td>
+            <td class="after">"Who We Help" dropdown routes visitors by persona</td>
+          </tr>
+          <tr>
+            <td><strong>CTAs</strong></td>
+            <td class="before">Generic "learn more" scattered throughout</td>
+            <td class="after">"Book a Call" and "Start Free Trial" on every page</td>
+          </tr>
+          <tr>
+            <td><strong>Messaging</strong></td>
+            <td class="before">Feature-focused, company-centric</td>
+            <td class="after">Customer-first, problem/solution/outcome</td>
+          </tr>
+          <tr>
+            <td><strong>Social Proof</strong></td>
+            <td class="before">Logos only</td>
+            <td class="after">Logos + testimonials + stats + case studies</td>
+          </tr>
+          <tr>
+            <td><strong>Conversion Path</strong></td>
+            <td class="before">Discovery call required for every prospect</td>
+            <td class="after">Self-serve trial + optional discovery call</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 5: HOMEPAGE COPY -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="homepagecopy">05 - Homepage Copy</div>
+
+  <div class="feedback-bar" data-section="homepagecopy">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('homepagecopy')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('homepagecopy')">Needs Changes</button>
+    <div class="fb-status" id="status-homepagecopy">
+      <span class="approved-status" id="approved-homepagecopy"></span>
+      <span class="changes-status" id="changes-homepagecopy"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-homepagecopy">
+    <textarea id="commentText-homepagecopy" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('homepagecopy')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-homepagecopy" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Homepage Copy</h2>
+    <p class="section-subtitle">Full StoryBrand homepage - 11 sections, each with a specific job to do in the conversion sequence.</p>
+
+    <div class="hero-headline-card reveal">
+      <p>"Your team is the reason your business works. They deserve more than you have time to give."</p>
+    </div>
+
+    <div class="table-wrapper reveal">
+      <table class="data-table">
+        <thead>
+          <tr><th>#</th><th>Section</th><th>Key Message</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td><strong>Hero</strong></td><td>Customer-first headline + 2 CTAs + proof bar with client logos</td></tr>
+          <tr><td>2</td><td><strong>The Problem</strong></td><td>3 audience pain cards - overwhelmed owner, stretched HR pro, evolving leader</td></tr>
+          <tr><td>3</td><td><strong>Your Guide</strong></td><td>40+ years expertise + Dallas HR awards + Sparck certification</td></tr>
+          <tr><td>4</td><td><strong>The Difference</strong></td><td>Concierge (Samantha) + facilitators + survey + done-for-you calendar</td></tr>
+          <tr><td>5</td><td><strong>The Plan</strong></td><td>Book a call - Pick a program - Let us run it</td></tr>
+          <tr><td>6</td><td><strong>Tier Overview</strong></td><td>Engaged ($249) / Engaged Plus ($499) / Engaged Premium</td></tr>
+          <tr><td>7</td><td><strong>Success Vision</strong></td><td>Monday morning 6 months from now - what life looks like</td></tr>
+          <tr><td>8</td><td><strong>The Stakes</strong></td><td>1.5-2x salary to replace, $8.9T global disengagement cost (Gallup)</td></tr>
+          <tr><td>9</td><td><strong>Who We Help</strong></td><td>3 audience routing cards with tier links</td></tr>
+          <tr><td>10</td><td><strong>Testimonials</strong></td><td>ReUp Education + OCR Global Trade Management</td></tr>
+          <tr><td>11</td><td><strong>Final CTA</strong></td><td>"Your team is worth the investment. And it's more affordable than you think."</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 6: LANDING PAGES -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="landingpages">06 - Audience Landing Pages</div>
+
+  <div class="feedback-bar" data-section="landingpages">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('landingpages')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('landingpages')">Needs Changes</button>
+    <div class="fb-status" id="status-landingpages">
+      <span class="approved-status" id="approved-landingpages"></span>
+      <span class="changes-status" id="changes-landingpages"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-landingpages">
+    <textarea id="commentText-landingpages" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('landingpages')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-landingpages" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section light">
+    <h2 class="section-title">Audience Landing Pages</h2>
+    <p class="section-subtitle">Three dedicated pages, each written in the voice of one audience - routing the right visitor to the right program.</p>
+
+    <div class="lp-grid">
+      <div class="lp-card reveal">
+        <div class="lp-card-top coral"></div>
+        <div class="lp-card-body">
+          <div class="lp-url">/for-owners</div>
+          <h3>The Overwhelmed Owner</h3>
+          <div class="lp-tier">Engaged - from $249/mo</div>
+          <p class="lp-tagline">"You run the company. Let Early Engage run your engagement calendar."</p>
+          <p class="lp-structure">PEACE framework + Engaged features + FAQ + Free Trial CTA</p>
+          <span class="lp-cta coral-cta">Start Free Trial</span>
+        </div>
+      </div>
+
+      <div class="lp-card featured reveal">
+        <div class="lp-card-top teal"></div>
+        <div class="lp-card-body">
+          <span class="lp-featured-badge">Primary Audience</span>
+          <div class="lp-url">/for-hr-teams</div>
+          <h3>The Stretched HR Pro</h3>
+          <div class="lp-tier">Engaged Plus - from $499/mo</div>
+          <p class="lp-tagline">"You bring the strategy. We bring the execution. Together, you become the HR leader you've always wanted to be."</p>
+          <p class="lp-structure">PEACE framework + Engaged Plus features + Sparck survey + FAQ + Book a Call CTA</p>
+          <span class="lp-cta teal-cta">Book a Discovery Call</span>
+        </div>
+      </div>
+
+      <div class="lp-card reveal">
+        <div class="lp-card-top navy"></div>
+        <div class="lp-card-body">
+          <div class="lp-url">/for-hr-leaders</div>
+          <h3>The Evolving HR Leader</h3>
+          <div class="lp-tier">Engaged Premium - Custom pricing</div>
+          <p class="lp-tagline">"From scattered engagement efforts to a unified culture program that becomes your organization's competitive advantage."</p>
+          <p class="lp-structure">PEACE framework + Premium capabilities + Case study reference + Discovery conversation CTA</p>
+          <span class="lp-cta navy-cta">Book a Discovery Conversation</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 7: MARKETING PLAN -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="marketingplan">07 - 12-Month Marketing Plan</div>
+
+  <div class="feedback-bar" data-section="marketingplan">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('marketingplan')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('marketingplan')">Needs Changes</button>
+    <div class="fb-status" id="status-marketingplan">
+      <span class="approved-status" id="approved-marketingplan"></span>
+      <span class="changes-status" id="changes-marketingplan"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-marketingplan">
+    <textarea id="commentText-marketingplan" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('marketingplan')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-marketingplan" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">12-Month Marketing Plan</h2>
+    <p class="section-subtitle">May 2026 - April 2027. Four sequential phases: build before you amplify, then scale what works.</p>
+
+    <div class="phase-timeline">
+      <div class="phase-card teal-phase reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-num">Phase 1</div>
+        <h4>Foundation</h4>
+        <p class="phase-period">May - June 2026</p>
+        <ul>
+          <li>Finalize unified messaging framework</li>
+          <li>Audit and organize content library</li>
+          <li>Launch AI OD Cohort (June 2026)</li>
+          <li>Define self-serve trial experience</li>
+          <li>Establish monthly content cadence</li>
+        </ul>
+      </div>
+      <div class="phase-card coral-phase reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-num">Phase 2</div>
+        <h4>Market Entry</h4>
+        <p class="phase-period">Jul - Sep 2026</p>
+        <ul>
+          <li>Launch Q3 rebrand + website consolidation</li>
+          <li>Build 3 audience landing pages</li>
+          <li>Launch HubSpot email nurture sequences</li>
+          <li>Activate self-serve trial flow</li>
+          <li>LinkedIn content engine live</li>
+        </ul>
+      </div>
+      <div class="phase-card teal-phase reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-num">Phase 3</div>
+        <h4>Scale</h4>
+        <p class="phase-period">Oct - Dec 2026</p>
+        <ul>
+          <li>LinkedIn paid amplification</li>
+          <li>Rebuild CollabHRate partner program</li>
+          <li>Webinar optimization (reserved prospect spots)</li>
+          <li>Case study production and promotion</li>
+          <li>Engaged Plus subscriber growth push</li>
+        </ul>
+      </div>
+      <div class="phase-card coral-phase reveal">
+        <div class="phase-dot"></div>
+        <div class="phase-num">Phase 4</div>
+        <h4>Grow</h4>
+        <p class="phase-period">Jan - Apr 2027</p>
+        <ul>
+          <li>Social HR Camp 2027 preparation</li>
+          <li>A/B test trial flow and CTAs</li>
+          <li>Engaged Premium pipeline development</li>
+          <li>AI OD Cohort system fully operational</li>
+          <li>Annual plan review + 2027-2028 strategy</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="content-mult reveal">
+      <h4>Content Waterfall Model</h4>
+      <p class="source">1 Monthly Webinar produces 7 assets:</p>
+      <div class="content-outputs">
+        <span class="content-output">LinkedIn recap post</span>
+        <span class="content-output">Blog post</span>
+        <span class="content-output">Email to list</span>
+        <span class="content-output">3 short video clips</span>
+        <span class="content-output">Downloadable idea guide</span>
+        <span class="content-output">Social quote card</span>
+      </div>
+      <p class="content-result">One conversation. <strong>Seven touchpoints.</strong> Maximum reach, minimum additional effort.</p>
+    </div>
+
+    <div class="table-wrapper reveal">
+      <table class="data-table metrics-row">
+        <thead>
+          <tr><th>KPI</th><th>Target</th><th>Tracking</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Engaged Plus net new subscriptions</td><td>[client input]</td><td>HubSpot</td></tr>
+          <tr><td>Self-serve trial starts</td><td>40% without discovery call by Q4 2026</td><td>HubSpot</td></tr>
+          <tr><td>MQLs from owned channels</td><td>20+/month by Q1 2027</td><td>HubSpot</td></tr>
+          <tr><td>LinkedIn organic reach</td><td>3x current by Q3 2026</td><td>LinkedIn Analytics</td></tr>
+          <tr><td>Email open rate</td><td>35%+</td><td>HubSpot</td></tr>
+          <tr><td>Monthly webinar new prospects</td><td>15+ seats/month</td><td>HubSpot</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 8: ASSET INVENTORY -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="assetinventory">08 - Asset Inventory</div>
+
+  <div class="feedback-bar" data-section="assetinventory">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('assetinventory')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('assetinventory')">Needs Changes</button>
+    <div class="fb-status" id="status-assetinventory">
+      <span class="approved-status" id="approved-assetinventory"></span>
+      <span class="changes-status" id="changes-assetinventory"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-assetinventory">
+    <textarea id="commentText-assetinventory" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('assetinventory')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-assetinventory" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section light">
+    <h2 class="section-title">Asset Inventory</h2>
+    <p class="section-subtitle">59 total assets to create, organized by priority. Existing assets (logo, HubSpot, LinkedIn, webinar library) not included.</p>
+
+    <div class="asset-summary">
+      <div class="asset-count must reveal">
+        <div class="num">28</div>
+        <p>Must Have</p>
+      </div>
+      <div class="asset-count nice reveal">
+        <div class="num">19</div>
+        <p>Nice to Have</p>
+      </div>
+      <div class="asset-count post reveal">
+        <div class="num">12</div>
+        <p>Post-Launch</p>
+      </div>
+    </div>
+
+    <div class="table-wrapper reveal">
+      <table class="data-table">
+        <thead>
+          <tr><th>Asset</th><th>Category</th><th>Priority</th><th>Target Date</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Unified homepage (rebranded)</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>/for-hr-teams landing page</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>/for-owners landing page</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>Self-serve free trial flow</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>July 2026</td></tr>
+          <tr><td>HubSpot email nurture - Engaged Plus</td><td>Email</td><td><span class="priority-badge must">Must Have</span></td><td>June 2026</td></tr>
+          <tr><td>HubSpot email nurture - Engaged</td><td>Email</td><td><span class="priority-badge must">Must Have</span></td><td>June 2026</td></tr>
+          <tr><td>Engaged Plus one-pager</td><td>Sales Enablement</td><td><span class="priority-badge must">Must Have</span></td><td>May 2026</td></tr>
+          <tr><td>Discovery call guide / script</td><td>Sales Enablement</td><td><span class="priority-badge must">Must Have</span></td><td>May 2026</td></tr>
+          <tr><td>ROI calculator (turnover cost)</td><td>Interactive Tool</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>Brand overview video (60-90 sec)</td><td>Video</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>LinkedIn content series - HR Pro</td><td>Content</td><td><span class="priority-badge must">Must Have</span></td><td>June 2026</td></tr>
+          <tr><td>Case study template</td><td>Sales Enablement</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>/for-hr-leaders landing page</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>Q3 2026</td></tr>
+          <tr><td>Webinar registration landing page</td><td>Website</td><td><span class="priority-badge must">Must Have</span></td><td>June 2026</td></tr>
+          <tr><td>Pitch deck (prospect-facing)</td><td>Sales Enablement</td><td><span class="priority-badge nice">Nice to Have</span></td><td>Q3 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- SECTION 9: INVESTMENT TIERS -->
+  <!-- ============================================================ -->
+  <div class="section-band" id="investmenttiers">09 - Investment Tiers</div>
+
+  <div class="feedback-bar" data-section="investmenttiers">
+    <span class="fb-label">Section feedback:</span>
+    <button class="fb-btn approve" onclick="fbApprove('investmenttiers')">Looks Good</button>
+    <button class="fb-btn changes" onclick="fbChanges('investmenttiers')">Needs Changes</button>
+    <div class="fb-status" id="status-investmenttiers">
+      <span class="approved-status" id="approved-investmenttiers"></span>
+      <span class="changes-status" id="changes-investmenttiers"></span>
+    </div>
+  </div>
+  <div class="feedback-comment" id="comment-investmenttiers">
+    <textarea id="commentText-investmenttiers" placeholder="Describe what needs to change..."></textarea>
+    <div class="fb-comment-actions">
+      <button class="fb-save-btn" onclick="fbSaveComment('investmenttiers')">Save Comment</button>
+      <span class="fb-saved-msg" id="saved-investmenttiers" style="display:none">Saved</span>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 class="section-title">Investment Tiers</h2>
+    <p class="section-subtitle">Nifty Fifty Solutions - Marketing Services Proposal for Early Engage</p>
+    <div class="pricing-grid">
+
+      <!-- FOUNDATION -->
+      <div class="pricing-card reveal">
+        <div class="pricing-card-header">
+          <h3>Foundation</h3>
+          <div class="pricing-price">$3,500<span>/mo</span></div>
+          <div class="pricing-annual">$42,000/year - 12-month agreement</div>
+        </div>
+        <div class="pricing-card-body">
+          <div class="pricing-item">Monthly strategy call (45 min) + quarterly plan review</div>
+          <div class="pricing-item">HubSpot CRM setup + management</div>
+          <div class="pricing-item">8 social posts/month + 1 blog/month</div>
+          <div class="pricing-item">1 email campaign/month</div>
+          <div class="pricing-item">SEO fundamentals + Google Business Profile</div>
+          <div class="pricing-item">1 paid channel (up to $2K ad spend)</div>
+          <div class="pricing-item">Starter website built months 1-3</div>
+          <div class="pricing-item">Website hosting included</div>
+        </div>
+      </div>
+
+      <!-- GROWTH (RECOMMENDED) -->
+      <div class="pricing-card recommended reveal">
+        <div class="pricing-card-header">
+          <span class="rec-badge">Recommended</span>
+          <h3>Growth</h3>
+          <div class="pricing-price">$6,500<span>/mo</span></div>
+          <div class="pricing-annual">$78,000/year - 12-month agreement</div>
+        </div>
+        <div class="pricing-card-body">
+          <div class="pricing-item">Monthly review call (90 min) + quarterly business review</div>
+          <div class="pricing-item">HubSpot CRM + full pipeline management + monthly reporting</div>
+          <div class="pricing-item">12 social posts/month + 2 blogs/month</div>
+          <div class="pricing-item">2 email campaigns/month + nurture automation</div>
+          <div class="pricing-item">1 lead magnet per quarter</div>
+          <div class="pricing-item">Full SEO + Google Business Profile optimization</div>
+          <div class="pricing-item">2 paid channels (up to $5K ad spend)</div>
+          <div class="pricing-item">Standard website built months 1-3 + hosting</div>
+          <div class="pricing-item">1 website update/week + 2 landing pages/quarter</div>
+          <div class="pricing-item">1 print piece/quarter</div>
+        </div>
+      </div>
+
+      <!-- SCALE -->
+      <div class="pricing-card reveal">
+        <div class="pricing-card-header">
+          <h3>Scale</h3>
+          <div class="pricing-price">$15,000<span>/mo</span></div>
+          <div class="pricing-annual">$180,000/year - 12-month agreement</div>
+        </div>
+        <div class="pricing-card-body">
+          <div class="pricing-item">Bi-weekly calls (60 min) + Fractional CMO (Jay or Chris)</div>
+          <div class="pricing-item">Full HubSpot ecosystem + monthly executive dashboard</div>
+          <div class="pricing-item">20+ social posts/month + 4+ blogs/month</div>
+          <div class="pricing-item">Full email marketing + automation</div>
+          <div class="pricing-item">Professional video production (production cost extra)</div>
+          <div class="pricing-item">Multi-channel paid media + CRO + A/B testing</div>
+          <div class="pricing-item">Advanced website months 1-4 + hosting</div>
+          <div class="pricing-item">Priority updates (2/week) + custom landing pages/funnels</div>
+          <div class="pricing-item">1 print piece/month</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="pricing-terms reveal">
+      Ad spend is pass-through with no markup. All assets owned by Early Engage. 12-month agreement, net 30 invoicing, quarterly reviews.
+    </div>
+  </section>
+
+  <!-- ============================================================ -->
+  <!-- FEEDBACK SUMMARY -->
+  <!-- ============================================================ -->
+  <div class="feedback-summary" id="feedbackSummary">
+    <h3>Review Summary</h3>
+    <div class="table-wrapper">
+      <table class="data-table" id="summaryTable">
+        <thead>
+          <tr><th>Section</th><th>Status</th><th>Comment</th></tr>
+        </thead>
+        <tbody id="summaryBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="blueprint-footer">
+    <div class="footer-card">
+      <img src="https://images.squarespace-cdn.com/content/v1/63f7987eaef2d80042dbc85e/1d89add7-f795-48f2-ad50-a2811ad920a5/EARLY+ENGAGE_MAIN+LOGO+-+WATERMARK+copy.png?format=1500w" alt="Early Engage" class="footer-logo">
+      <div class="footer-divider"></div>
+      <p class="footer-text">Prepared by Nifty Fifty Solutions for Early Engage - April 2026</p>
+    </div>
+  </div>
+
+</main>
+
+<!-- BACK TO TOP -->
+<button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">&#8593;</button>
+
+<!-- PROGRESS PILL -->
+<div class="feedback-progress" id="fbProgress">
+  <span id="fbProgressText">0/9 reviewed</span>
+  <div class="progress-bar-wrap"><div class="progress-bar-fill" id="fbProgressBar" style="width:0%"></div></div>
+</div>
+
+<script>
+// ============================================================
+// CONFIG
+// ============================================================
+const APPS_SCRIPT_URL = "";
+const CLIENT_SLUG = "early-engage";
+const FB_SECTIONS = [
+  {id:'brandscripts', label:'BrandScripts'},
+  {id:'oneliners', label:'One-Liners'},
+  {id:'peace', label:'PEACE Sound Bites'},
+  {id:'websitestrategy', label:'Website Strategy'},
+  {id:'homepagecopy', label:'Homepage Copy'},
+  {id:'landingpages', label:'Landing Pages'},
+  {id:'marketingplan', label:'Marketing Plan'},
+  {id:'assetinventory', label:'Asset Inventory'},
+  {id:'investmenttiers', label:'Investment Tiers'}
+];
+const LS_KEY = CLIENT_SLUG + '-feedback';
+const LS_REVIEWER = CLIENT_SLUG + '-reviewer';
+const LS_VIEWONLY = CLIENT_SLUG + '-viewonly';
+
+// ============================================================
+// STATE
+// ============================================================
+let feedback = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+let reviewer = localStorage.getItem(LS_REVIEWER) || '';
+let isViewOnly = localStorage.getItem(LS_VIEWONLY) === 'true';
+
+// ============================================================
+// INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  if (isViewOnly) {
+    setViewOnly();
+  } else if (!reviewer) {
+    document.getElementById('reviewerModal').style.display = 'flex';
+  } else {
+    initFeedbackUI();
+  }
+  initScrollSpy();
+  initReveal();
+  initBackToTop();
+  renderSummary();
+});
+
+function startReview() {
+  const name = document.getElementById('reviewerName').value.trim();
+  if (!name) { document.getElementById('reviewerName').focus(); return; }
+  reviewer = name;
+  localStorage.setItem(LS_REVIEWER, reviewer);
+  document.getElementById('reviewerModal').style.display = 'none';
+  initFeedbackUI();
+}
+
+function justViewing() {
+  isViewOnly = true;
+  localStorage.setItem(LS_VIEWONLY, 'true');
+  document.getElementById('reviewerModal').style.display = 'none';
+  setViewOnly();
+}
+
+function setViewOnly() {
+  document.querySelectorAll('.feedback-bar').forEach(el => el.classList.add('viewonly'));
+  document.getElementById('fbProgress').classList.add('viewonly');
+  document.getElementById('feedbackSummary').classList.add('viewonly');
+}
+
+function initFeedbackUI() {
+  FB_SECTIONS.forEach(s => {
+    const data = feedback[s.id];
+    if (!data) return;
+    if (data.status === 'approved') markApproved(s.id, false);
+    if (data.status === 'changes') markChanges(s.id, false);
+    if (data.comment) {
+      const ta = document.getElementById('commentText-' + s.id);
+      if (ta) ta.value = data.comment;
+    }
+  });
+  updateProgress();
+  renderSummary();
+}
+
+// ============================================================
+// FEEDBACK ACTIONS
+// ============================================================
+function fbApprove(id) {
+  feedback[id] = feedback[id] || {};
+  feedback[id].status = 'approved';
+  feedback[id].reviewer = reviewer;
+  feedback[id].ts = new Date().toISOString();
+  saveFeedback();
+  markApproved(id, true);
+  document.getElementById('comment-' + id).classList.remove('open');
+  updateProgress();
+  renderSummary();
+  showToast('Section approved');
+}
+
+function fbChanges(id) {
+  feedback[id] = feedback[id] || {};
+  feedback[id].status = 'changes';
+  feedback[id].reviewer = reviewer;
+  feedback[id].ts = new Date().toISOString();
+  saveFeedback();
+  markChanges(id, true);
+  document.getElementById('comment-' + id).classList.add('open');
+  updateProgress();
+  renderSummary();
+}
+
+function fbSaveComment(id) {
+  const ta = document.getElementById('commentText-' + id);
+  if (!ta) return;
+  feedback[id] = feedback[id] || {};
+  feedback[id].comment = ta.value;
+  feedback[id].reviewer = reviewer;
+  feedback[id].ts = new Date().toISOString();
+  saveFeedback();
+  const saved = document.getElementById('saved-' + id);
+  if (saved) { saved.style.display = 'inline'; setTimeout(() => saved.style.display = 'none', 2000); }
+  showToast('Comment saved');
+  if (APPS_SCRIPT_URL) postToSheets(id);
+}
+
+function markApproved(id, animate) {
+  const bar = document.querySelector('[data-section="' + id + '"]');
+  if (!bar) return;
+  bar.querySelector('.fb-btn.approve').classList.add('active');
+  bar.querySelector('.fb-btn.changes').classList.remove('active');
+  const approvedEl = document.getElementById('approved-' + id);
+  const changesEl = document.getElementById('changes-' + id);
+  if (approvedEl) { approvedEl.textContent = reviewer ? 'Approved by ' + reviewer : 'Approved'; approvedEl.style.display = 'inline'; }
+  if (changesEl) changesEl.style.display = 'none';
+}
+
+function markChanges(id, animate) {
+  const bar = document.querySelector('[data-section="' + id + '"]');
+  if (!bar) return;
+  bar.querySelector('.fb-btn.changes').classList.add('active');
+  bar.querySelector('.fb-btn.approve').classList.remove('active');
+  const changesEl = document.getElementById('changes-' + id);
+  const approvedEl = document.getElementById('approved-' + id);
+  if (changesEl) { changesEl.textContent = 'Changes requested'; changesEl.style.display = 'inline'; }
+  if (approvedEl) approvedEl.style.display = 'none';
+}
+
+function saveFeedback() {
+  localStorage.setItem(LS_KEY, JSON.stringify(feedback));
+  if (APPS_SCRIPT_URL) postToSheets();
+}
+
+function postToSheets(sectionId) {
+  if (!APPS_SCRIPT_URL) return;
+  const payload = { reviewer, feedback, timestamp: new Date().toISOString() };
+  fetch(APPS_SCRIPT_URL, { method: 'POST', body: JSON.stringify(payload) }).catch(() => {});
+}
+
+function updateProgress() {
+  const reviewed = FB_SECTIONS.filter(s => feedback[s.id] && feedback[s.id].status).length;
+  const total = FB_SECTIONS.length;
+  document.getElementById('fbProgressText').textContent = reviewed + '/' + total + ' reviewed';
+  document.getElementById('fbProgressBar').style.width = (reviewed / total * 100) + '%';
+}
+
+function renderSummary() {
+  const tbody = document.getElementById('summaryBody');
+  if (!tbody) return;
+  tbody.innerHTML = FB_SECTIONS.map(s => {
+    const d = feedback[s.id] || {};
+    let badge = '<span style="color:#718096;font-size:12px">Pending</span>';
+    if (d.status === 'approved') badge = '<span class="priority-badge" style="background:rgba(40,201,212,0.12);color:#1aafb9">Approved</span>';
+    if (d.status === 'changes') badge = '<span class="priority-badge must">Changes Requested</span>';
+    return '<tr><td>' + s.label + '</td><td>' + badge + '</td><td style="font-size:13px;color:#718096">' + (d.comment || '') + '</td></tr>';
+  }).join('');
+}
+
+// ============================================================
+// COPY TO CLIPBOARD
+// ============================================================
+function copyText(id, btn) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const text = el.textContent.trim();
+  navigator.clipboard.writeText(text).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = orig; btn.classList.remove('copied'); }, 2000);
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+    btn.textContent = 'Copied!'; btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = 'Copy'; btn.classList.remove('copied'); }, 2000);
+  });
+}
+
+// ============================================================
+// SCROLL SPY
+// ============================================================
+function initScrollSpy() {
+  const bands = document.querySelectorAll('.section-band[id]');
+  const links = document.querySelectorAll('.sidebar-nav a[data-section]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector('.sidebar-nav a[data-section="' + entry.target.id + '"]');
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  bands.forEach(b => observer.observe(b));
+}
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+function initReveal() {
+  const revealEls = document.querySelectorAll('.reveal');
+  revealEls.forEach(el => el.classList.add('animate'));
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  revealEls.forEach(el => observer.observe(el));
+}
+
+// ============================================================
+// BACK TO TOP
+// ============================================================
+function initBackToTop() {
+  const btn = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    btn.classList.toggle('visible', window.scrollY > 400);
+  });
+}
+
+// ============================================================
+// SIDEBAR TOGGLE (MOBILE)
+// ============================================================
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sidebarOverlay').classList.toggle('active');
+}
+
+// Smooth scroll for nav links
+document.querySelectorAll('.sidebar-nav a').forEach(a => {
+  a.addEventListener('click', e => {
+    if (window.innerWidth <= 768) toggleSidebar();
+  });
+});
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('fbToast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2200);
+}
+</script>
+</body>
+</html>
